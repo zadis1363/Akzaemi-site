@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180d18">
+<title>قصه‌ی ماه من | دنیای تولد و عشق</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#120b14;--panel:#211421;--panel2:#2d1929;--gold:#e8c58a;--pink:#f2a8ba;--muted:#c5aebd;--line:#ffffff18;--accent:#d76b89}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 5%,#51233d66,transparent 38%),radial-gradient(ellipse at 90% 35%,#3a245b55,transparent 38%),var(--bg);color:#fff7f4;font-family:"Vazirmatn",Tahoma,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,5vw,64px);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);position:sticky;top:0;background:#160e18dd;z-index:5}
+.logo{font-weight:800;color:var(--gold);font-size:20px}.logo span{color:var(--pink)}
+.header-note{font-size:12px;color:var(--muted)}
+main{max-width:1120px;margin:auto;padding:34px 20px 70px}
+.screen{display:none;animation:fade .45s ease}.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:50px 20px 38px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:30px;background:linear-gradient(135deg,#3b1c31cc,#1c1428ed);box-shadow:0 25px 80px #0005}
+.orb{font-size:56px;filter:drop-shadow(0 0 22px #f2a8ba88);margin-bottom:8px}.eyebrow{color:var(--gold);font-size:13px;letter-spacing:.5px}
+h1{font-size:clamp(30px,5vw,52px);margin:10px 0;color:#fff0e9}h2{font-size:clamp(23px,3vw,32px);margin:8px 0 12px}h3{margin:0 0 8px}
+p{line-height:2;color:#e4d2dc}.hero p{max-width:660px;margin:10px auto 22px}
+.primary,.secondary,.back{border:0;border-radius:14px;padding:12px 22px;font-weight:700;transition:.2s}
+.primary{background:linear-gradient(135deg,#f0c98c,#d98b9e);color:#26121e;box-shadow:0 8px 24px #d98b9e33}
+.primary:hover,.secondary:hover,.back:hover{transform:translateY(-2px)}
+.secondary{background:#ffffff12;color:#ffe8ef;border:1px solid var(--line)}
+.back{background:transparent;color:var(--gold);border:1px solid #e8c58a66;padding:9px 16px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 16px}
+.month-grid,.tile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.month,.tile{border:1px solid var(--line);background:linear-gradient(145deg,#2b1b2b,#1d1422);border-radius:19px;padding:19px 12px;text-align:center;transition:.22s;min-height:112px;color:#fff}
+.month:hover,.tile:hover{transform:translateY(-4px);border-color:#e8c58a88;background:linear-gradient(145deg,#48253b,#281b31)}
+.month .emoji{font-size:27px;display:block;margin-bottom:6px}.month strong{display:block}.month small{color:var(--muted)}
+.tile{min-height:130px;text-align:right;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .emoji{font-size:28px}.tile small{color:var(--muted);line-height:1.8}
+.panel{border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,32px);background:linear-gradient(145deg,#281a2b,#1b1421);margin-top:20px}
+.form-row{display:flex;gap:10px;max-width:520px;margin:20px auto}.form-row input{flex:1;min-width:0;background:#100b14;color:white;border:1px solid #ffffff30;border-radius:12px;padding:13px}
+.breadcrumb{color:var(--muted);font-size:13px;margin:8px 0 20px}.gold{color:var(--gold)}.pink{color:var(--pink)}
+.content-box{white-space:pre-line;line-height:2.2;font-size:16px;color:#f1e3e9}
+.quote{border-right:3px solid var(--gold);padding:8px 18px;margin:20px 0;color:#f5d9e4;font-size:18px;line-height:2.2}
+.pill{display:inline-block;border:1px solid #e8c58a55;color:var(--gold);border-radius:50px;padding:5px 12px;font-size:12px;margin:3px}
+footer{text-align:center;color:#947f8f;font-size:12px;padding:20px}
+.glass-menu{position:fixed;z-index:20;left:18px;bottom:20px;display:none;align-items:center;gap:9px;
+background:rgba(255,239,246,.12);border:1px solid rgba(255,226,238,.35);color:#fff5f8;
+padding:12px 18px;border-radius:999px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+box-shadow:0 8px 30px #0006;font-weight:700;transition:.2s}
+.glass-menu.visible{display:flex}.glass-menu:hover{background:rgba(255,239,246,.2);transform:translateY(-3px)}
+.glass-menu .menu-icon{font-size:19px;color:var(--gold)}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:47px 47px;mask-image:linear-gradient(to bottom,black,transparent)}
+@media(max-width:760px){.month-grid,.tile-grid{grid-template-columns:repeat(2,1fr)}header{padding:14px 18px}.header-note{display:none}.hero{padding:38px 16px}.form-row{flex-direction:column}}
+@media(max-width:360px){.month-grid,.tile-grid{grid-template-columns:1fr 1fr;gap:8px}.month{padding:14px 6px}}
+</style>
+</head>
+<body>
+<header><div class="logo">قصه‌ی <span>ماه من</span> ✦</div><div class="header-note">یک سفر کوچک به دنیای تو؛ از ماه تولدت تا قصه‌های دلت</div></header>
+<button id="glassMenu" class="glass-menu" onclick="showMainMenu()" aria-label="بازگشت به منوی اصلی"><span class="menu-icon">☰</span> منوی اصلی و انتخاب ماه</button>
+<main>
+<section id="home" class="screen active">
+ <div class="hero"><div class="stars"></div><div class="orb">♡</div><div class="eyebrow">دنیایی برای شناختن قصه‌ی تولدت</div><h1>قصه‌ی ماه من</h1><p>هر ماه، رنگ و حال خودش را دارد؛ هر آدم، قصه‌ای شنیدنی. ماه تولدت را انتخاب کن و قدم‌به‌قدم وارد دنیای شعر، عشق، فال و رازهای آن شو.</p><button class="primary" onclick="show('months')">ورود به دنیای ماه‌ها　←</button></div>
+ <div class="section-head"><h2>دوازده ماه، دوازده قصه</h2><span class="pill">همه‌چیز فارسی</span></div>
+ <div class="month-grid" id="homeMonths"></div>
+</section>
+<section id="months" class="screen">
+ <button class="back" onclick="show('home')">→ بازگشت به خانه</button><div class="section-head"><div><div class="eyebrow">گام اول</div><h2>ماه تولدت کدام است؟</h2></div></div>
+ <p>یکی از ماه‌ها را انتخاب کن تا درِ دنیای اختصاصی‌اش باز شود.</p><div class="month-grid" id="monthGrid"></div>
+</section>
+<section id="year" class="screen">
+ <button class="back" onclick="show('months')">→ بازگشت به ماه‌ها</button>
+ <div class="panel" style="text-align:center"><div class="orb" id="yearEmoji">☀️</div><div class="eyebrow">گام دوم</div><h2 id="yearTitle">سال تولدت را وارد کن</h2><p>برای اینکه نوشته‌ها حال‌وهوای شخصی‌تری داشته باشند، سال تولدت را هم بنویس.</p>
+ <div class="form-row"><input id="birthYear" inputmode="numeric" placeholder="مثلاً ۱۳۷۱" maxlength="4"><button class="primary" onclick="enterMonth()">ادامه</button></div><small style="color:var(--muted)">می‌توانی این مرحله را هم بدون وارد کردن سال ادامه بدهی.</small><br><button class="secondary" style="margin-top:14px" onclick="enterMonth(true)">ادامه بدون سال</button></div>
+</section>
+<section id="month" class="screen">
+ <button class="back" onclick="show('months')">→ انتخاب ماه دیگر</button>
+ <div class="hero" style="margin-top:18px;padding:32px 18px"><div class="stars"></div><div class="orb" id="monthEmoji">🍁</div><div class="eyebrow">دنیای اختصاصی تو</div><h1 id="monthTitle">آذرماهیِ دوست‌داشتنی</h1><p id="monthIntro"></p><div id="birthTag"></div></div>
+ <div class="section-head"><h2>در کدام قصه قدم بگذاریم؟</h2><span class="pill">۱۰ بخش برای کشف کردن</span></div><div class="tile-grid" id="tileGrid"></div>
+</section>
+<section id="detail" class="screen">
+ <button class="back" onclick="show('month')">→ بازگشت به دنیای ماه من</button>
+ <div class="panel"><div class="eyebrow" id="detailMonth"></div><h2 id="detailTitle"></h2><div class="content-box" id="detailContent"></div><div id="detailExtra"></div></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="secondary" onclick="randomContent()">یک نوشته‌ی دیگر ✨</button><button class="primary" onclick="show('month')">بازگشت به بخش‌ها</button></div>
+</section>
+</main>
+<footer>قصه‌ی ماه من　♡　برای لبخندهایی که به دنیا می‌آیند</footer>
+<script>
+const months=[
+['فروردین','🌸','بهاری، پرانرژی و آغازگر','فروردینی‌ها در قصه‌های ماه تولد، با شور شروع‌های تازه و دلِ پرامید شناخته می‌شوند.'],
+['اردیبهشت','🌷','آرام، وفادار و دوستدار زیبایی','اردیبهشتی‌ها را با صبوری، سلیقه و علاقه به آرامش و مهر به یاد می‌آورند.'],
+['خرداد','🦋','کنجکاو، اجتماعی و پر از ایده','خردادی‌ها در این روایت نماد ذهنی پویا، گفت‌وگو و هزاران فکر رنگارنگ‌اند.'],
+['تیر','🌙','احساسی، مهربان و خانواده‌دوست','تیرماهی‌ها را با قلبی حساس، خاطره‌هایی عمیق و مهر فراوان توصیف می‌کنند.'],
+['مرداد','☀️','گرم، بااعتمادبه‌نفس و بخشنده','مردادی‌ها در این قصه‌ها مثل آفتاب‌اند؛ پرنور، گرم و خواهان دیده‌شدنِ خوبی‌ها.'],
+['شهریور','🍃','دقیق، مسئولیت‌پذیر و نکته‌سنج','شهریوری‌ها را با نظم، توجه به جزئیات و میل به بهتر کردن دنیا می‌شناسند.'],
+['مهر','🍁','مهربان، خوش‌سلیقه و صلح‌جو','مهرماهی‌ها در روایت ماه‌ها نماد تعادل، زیبایی و دل‌سپردن به رابطه‌های دلنشین‌اند.'],
+['آبان','🖤','عمیق، رازدار و پرشور','آبانی‌ها را با احساسات عمیق، اراده و دنیایی پر از حرف‌های ناگفته توصیف می‌کنند.'],
+['آذر','🔥','آزاد، ماجراجو و صریح','آذرماهی‌ها در این روایت عاشق کشف دنیا، تجربه‌های تازه و آزادی‌اند؛ صریح و پرشور.'],
+['دی','❄️','استوار، هدفمند و قابل‌اعتماد','دی‌ماهی‌ها را با پشتکار، جدیت و قدم‌های محکم برای رسیدن به خواسته‌ها می‌شناسند.'],
+['بهمن','💜','نوگرا، مستقل و متفاوت','بهمنی‌ها در قصه‌ی ماه‌ها ذهنی آزاد، نگاه متفاوت و قلبی انسان‌دوست دارند.'],
+['اسفند','🌊','خیال‌پرداز، لطیف و همدل','اسفندی‌ها را با خیال رنگین، همدلی و احساسی لطیف و شاعرانه به یاد می‌آورند.']
+];
+const sections=[
+['فال ماه','🔮','فال روزانه، هفتگی و ماهانه','امروز به نشانه‌های کوچک اطرافت با دقت بیشتری نگاه کن. شاید یک گفت‌وگوی ساده، لبخندی ناگهانی یا خبری کوچک حال دلت را عوض کند. این فال را به چشم سرگرمی و تلنگری برای امید ببین؛ انتخاب‌های مهم زندگی را با فکر و آگاهی انجام بده.'],
+['عشق و عاشقی','💗','حال‌وهوای قلب و رابطه‌ها','در عشق، زیبایی فقط در گفتنِ دوستت دارم نیست؛ در شنیدن، احترام گذاشتن و ماندن در روزهای معمولی هم هست. اگر دلت کسی را می‌خواهد، با صداقت و مهربانی حرف بزن. اگر تنها هستی، اول برای خودت همان آدم امنی باش که آرزویش را داری.'],
+['شعر اختصاصی','📜','شعرهای عاشقانه و دلتنگی','تو آمدی و پنجره رو به بهار وا شد\nسکوت خسته‌ی این خانه پرصدا شد\nاگرچه فاصله افتاد بین دست و نگاه\nهنوز نام تو در قلب من آشنا شد'],
+['شخصیت‌شناسی','🌟','ویژگی‌های اخلاقی و رفتاری','در روایت‌های سرگرم‌کننده‌ی ماه تولد، '+ 'متولد این ماه فردی بااحساس، پرانرژی و دارای ویژگی‌های منحصربه‌فرد توصیف می‌شود. هر انسانی ترکیبی از تجربه‌ها، انتخاب‌ها و ویژگی‌های خودش است؛ پس بهترین شناخت، از خودشناسی و گفت‌وگو می‌آید.'],
+['رازهای پنهان','🗝️','چیزهایی که شاید کمتر گفته‌ای','گاهی پشت لبخندت حرف‌هایی هست که برای گفتنشان زمان می‌خواهی. شاید بیشتر از آنچه نشان می‌دهی به توجه نیاز داشته باشی. به خودت اجازه بده گاهی خسته باشی، کمک بخواهی و بی‌دلیل استراحت کنی.'],
+['تبریک تولد','🎂','پیامی برای روز به دنیا آمدنت','تولدت مبارک! آرزو می‌کنم سال تازه‌ی زندگی‌ات پر از اتفاق‌های روشن، آدم‌های امن، خنده‌های از ته دل و آرزوهایی باشد که یکی‌یکی رنگ واقعیت می‌گیرند. یادت نرود حضورت می‌تواند برای کسی قشنگ‌ترین اتفاق یک روز معمولی باشد.'],
+['طالع و شانس','🌙','رنگ، عدد و نمادهای نمادین','رنگ نمادین این ماه: رنگی که به تو حس آرامش و انرژی می‌دهد. عدد خوش‌یمن پیشنهادی: ۷. این نشانه‌ها فقط برای سرگرمی‌اند؛ شانس واقعی را تلاش، آمادگی و انتخاب‌های تو می‌سازند.'],
+['سازگاری عشقی','💕','هم‌نشینی ماه‌ها در قصه‌ی عشق','هیچ ماهی به‌تنهایی تضمین‌کننده‌ی یک رابطه‌ی خوب یا بد نیست. تفاهم، گفت‌وگو، احترام به مرزها و مسئولیت‌پذیری دوطرفه از هر تطبیق ماه تولدی مهم‌ترند. ماه تولد می‌تواند بهانه‌ای بامزه برای شروع یک گفت‌وگو باشد.'],
+['جملات ناب','✒️','جمله‌هایی برای حال خوب','«بعضی آدم‌ها شبیه پنجره‌اند؛ وقتی وارد زندگی‌ات می‌شوند، نور بیشتری به روزهایت می‌رسد.»\n\n«برای دوست‌داشتنِ زندگی، لازم نیست همه‌چیز کامل باشد؛ گاهی یک امید کوچک کافی‌ست.»'],
+['نامه به من','💌','نامه‌ای کوچک برای قلب تو','سلام به تو، که تا اینجای قصه آمده‌ای...\n\nامیدوارم با خودت مهربان‌تر باشی. بابت روزهایی که سخت گذشتند به خودت افتخار کن و برای روزهایی که هنوز نیامده‌اند، جا برای امید نگه دار. تو مجبور نیستی همیشه قوی باشی؛ کافی‌ست قدم بعدی را با دلِ خودت برداری.\n\nبا مهر، از طرف قصه‌ی ماه تو ♡']
+];
+let chosen=8,year='',currentSection=0;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('glassMenu').classList.toggle('visible',id!=='home'&&id!=='months');window.scrollTo({top:0,behavior:'smooth'})}
+function showMainMenu(){show('months')}
+function makeMonths(target){document.getElementById(target).innerHTML=months.map((m,i)=>`<button class="month" onclick="chooseMonth(${i})"><span class="emoji">${m[1]}</span><strong>${m[0]}</strong><small>${m[2]}</small></button>`).join('')}
+function chooseMonth(i){chosen=i;document.getElementById('yearEmoji').textContent=months[i][1];document.getElementById('yearTitle').textContent='سال تولدِ متولد '+months[i][0]+' را وارد کن';document.getElementById('birthYear').value='';show('year')}
+function enterMonth(skip=false){year=skip?'':document.getElementById('birthYear').value.trim();if(year&&!/^\d{4}$/.test(year)){alert('لطفاً سال را به شکل چهاررقمی وارد کن.');return}let m=months[chosen];document.getElementById('monthEmoji').textContent=m[1];document.getElementById('monthTitle').textContent='به دنیای '+m[0]+'ماهی‌ها خوش آمدی';document.getElementById('monthIntro').textContent=m[3];document.getElementById('birthTag').innerHTML=`<span class="pill">ماه تولد: ${m[0]}</span>`+(year?`<span class="pill">سال تولد: ${year}</span>`:'');document.getElementById('tileGrid').innerHTML=sections.map((s,i)=>`<button class="tile" onclick="openSection(${i})"><span class="emoji">${s[1]}</span><strong>${i+1}. ${s[0]}</strong><small>${s[2]}</small></button>`).join('');show('month')}
+function openSection(i){currentSection=i;renderDetail();show('detail')}
+function renderDetail(){let s=sections[currentSection],m=months[chosen];document.getElementById('detailMonth').textContent=m[1]+' قصه‌ی '+m[0]+'ماه';document.getElementById('detailTitle').textContent=s[1]+' '+s[0];let content=s[3].replaceAll('این ماه',m[0]+'ماه').replaceAll('متولد این ماه','متولد '+m[0]);document.getElementById('detailContent').textContent=content;document.getElementById('detailExtra').innerHTML=`<div class="quote">«هر آدمی قصه‌ای دارد؛ این چند خط فقط بهانه‌ای‌ست برای کشف زیبایی‌های قصه‌ی تو.»</div><span class="pill">ماه ${m[0]}</span>`+(year?`<span class="pill">سال ${year}</span>`:'')}
+function randomContent(){let options=[2,4,8,9,5];let pool=options.filter(x=>x!==currentSection);currentSection=pool[Math.floor(Math.random()*pool.length)];renderDetail()}
+makeMonths('homeMonths');makeMonths('monthGrid');
+</script>
+</body></html>
